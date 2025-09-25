@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Great Circus Birthday Party</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Impact', sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ff2d2d, #ffcc00);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* 🔹 Гирлянда */
+    .lights {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .light {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      animation: blink 1.5s infinite alternate;
+    }
+    .red { background: red; animation-delay: 0s; }
+    .yellow { background: yellow; animation-delay: 0.3s; }
+    .blue { background: cyan; animation-delay: 0.6s; }
+    .green { background: lime; animation-delay: 0.9s; }
+
+    @keyframes blink {
+      0% { opacity: 0.3; box-shadow: 0 0 5px #000; }
+      100% { opacity: 1; box-shadow: 0 0 20px #fff; }
+    }
+
+    /* 🔹 Заголовок */
+    .header {
+      padding: 20px;
+      font-size: 50px;
+      text-shadow: 2px 2px 10px black;
+      animation: flash 2s infinite;
+    }
+    @keyframes flash {
+      0%, 100% { color: #fff; }
+      50% { color: #ffcc00; }
+    }
+
+    .info {
+      font-size: 25px;
+      margin: 20px 0;
+    }
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 15px 30px;
+      background: #000;
+      color: #ffcc00;
+      font-size: 20px;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+    .button:hover {
+      background: #fff;
+      color: #000;
+    }
+    .section {
+      padding: 60px 20px;
+      background: rgba(0,0,0,0.5);
+      margin: 30px 10px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔹 Мигающая гирлянда -->
+  <div class="lights">
+    <div class="light red"></div>
+    <div class="light yellow"></div>
+    <div class="light blue"></div>
+    <div class="light green"></div>
+  </div>
+
+  <!-- 🔹 Заголовок -->
+  <div class="header">🎪 THE GREAT CIRCUS BIRTHDAY PARTY 🎪</div>
+  <div class="info">
+    🎉 ONLY ONE DAY! <br>
+    📅 25 October | 🕟 16:30 <br>
+    📍 Zvereva, 4b
+  </div>
+  <a href="#program" class="button">See Program</a>
+
+  <!-- 🔹 Программа -->
+  <div id="program" class="section">
+    <h2>🎭 Program 🎭</h2>
+    <p>🤡 Clown Show</p>
+    <p>🎩 Magic Tricks</p>
+    <p>🎶 Music & Dance</p>
+    <p>🎂 Big Cake</p>
+  </div>
+
+  <!-- 🔹 Дресс-код -->
+  <div class="section">
+    <h2>👗 Dress Code</h2>
+    <p>DRESS CODE STRICTLY REQUIRED!<br>
+       Come in costumes and shine like a star 🌟</p>
+  </div>
+
+  <!-- 🔹 Конфетти -->
+  <canvas id="confetti"></canvas>
+
+  <script>
+    // Конфетти-анимация
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const confettiCount = 200;
+    const confetti = [];
+
+    for (let i = 0; i < confettiCount; i++) {
+      confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * confettiCount,
+        color: "hsl(" + Math.random() * 360 + ",100%,50%)",
+        tilt: Math.floor(Math.random() * 10) - 10
+      });
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confetti.forEach((c, i) => {
+        ctx.beginPath();
+        ctx.fillStyle = c.color;
+        ctx.fillRect(c.x, c.y, c.r, c.r);
+        ctx.fill();
+      });
+      updateConfetti();
+    }
+
+    function updateConfetti() {
+      confetti.forEach((c, i) => {
+        c.y += Math.cos(c.d) + 1 + c.r / 2;
+        c.x += Math.sin(c.d);
+
+        if (c.y > canvas.height) {
+          c.y = -10;
+          c.x = Math.random() * canvas.width;
+        }
+      });
+    }
+
+    setInterval(drawConfetti, 20);
+  </script>
+</body>
+</html>
